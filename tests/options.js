@@ -241,6 +241,12 @@ let n=0;const ok=(t,f)=>{f();n++;console.log('✓ '+t);};
   [R]=await load([FD2]);
   ok('fichier à deux exercices décalés : préfixes « 2324- » et « 2425- »',()=>assert.deepStrictEqual([...new Set(lines(R).filter(l=>l[0]==='VT').map(l=>l[2].split('-')[0]))],['2324','2425']));
 
+  // Le même fichier à deux exercices, dates en JJ/MM/AAAA (export Excel) : mêmes exercices trouvés, mêmes préfixes
+  const FD3=path.join(tmp,'123456789FEC20250930.txt');
+  fs.writeFileSync(FD3,fs.readFileSync(FD2,'utf8').replace(/\|(\d{4})(\d{2})(\d{2})(?=\|)/g,'|$3/$2/$1'));
+  [R]=await load([FD3]);
+  ok('deux exercices, dates JJ/MM/AAAA : signalés, préfixes « 2324- » et « 2425- »',()=>{assert.ok(R.issues.some(i=>/^Plusieurs exercices dans le même fichier/.test(i.title)));assert.deepStrictEqual([...new Set(lines(R).filter(l=>l[0]==='VT').map(l=>l[2].split('-')[0]))],['2324','2425']);});
+
   fs.rmSync(tmp,{recursive:true,force:true});
   console.log(`\n${n} vérifications réussies`);
 })().catch(e=>{console.error('✗ '+e.message);process.exit(1);});
