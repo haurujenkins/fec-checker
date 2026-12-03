@@ -1213,7 +1213,7 @@ function analyse({name,rows:rows0,meta,isSample}){
     if(!jt.has(jc))jt.set(jc,{lib:jl,n:0,e:new Set(),d:0,c:0});{const t=jt.get(jc);t.n++;t.e.add(en);t.d+=d;t.c+=c;}
     if(!en){const k=jc+'\u0001'+pr;if(!byRef.has(k))byRef.set(k,{d:0,c:0});const o=byRef.get(k);o.d+=d;o.c+=c;}
     totD+=d;totC+=c;
-    rowsInfo.push({n,jc,en,ed,pd,cn,d,c,pr,can,el,let:let_});
+    rowsInfo.push({n,jc,en,ed:normDate(ed),pd:normDate(pd),cn,d,c,pr,can,el,let:let_}); // dates ramenées en AAAAMMJJ : sinon « 05/02/2025 » < « 28/01/2025 » en texte (fausse alerte de numérotation)
     if(let_){const lk=cn+'\u0001'+can+'\u0001'+let_;if(!letters.has(lk))letters.set(lk,{s:0,n:0,first:n,cn,can,let:let_,cur:new Set(),sd:0});const o=letters.get(lk);o.s+=d-c;o.n++;if(idv&&idv.toUpperCase()!=='EUR'&&md){o.cur.add(idv.toUpperCase());const v=cents(md)[0];if(!isNaN(v))o.sd+=v;}else o.cur.add('EUR');}
     {const ek=en||('#'+pr);if(!jent.has(jc))jent.set(jc,new Map());const m=jent.get(jc);if(!m.has(ek))m.set(ek,{r:0,p:0,b:0});const o=m.get(ek);if(/^41/.test(cn))o.r=1;if(/^40/.test(cn))o.p=1;if(/^5(1[2-9]|3)/.test(cn))o.b=1;}
     const k=jc+'\u0001'+en;if(!ecr.has(k))ecr.set(k,{jc,en,d:0,c:0,dates:new Set(),first:n,last:n});const e=ecr.get(k);e.last=n;e.k=(e.k||0)+1;e.d+=d;e.c+=c;e.dates.add(ed);
