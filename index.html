@@ -1274,7 +1274,7 @@ function analyse({name,rows:rows0,meta,isSample}){
   const normMap=new Map();for(const c of accounts.keys()){const k=odooCode(c);if(!normMap.has(k))normMap.set(k,[]);normMap.get(k).push(c);}
   const merged=[...normMap].filter(([k,v])=>v.length>1).map(([k,v])=>`${v.join(' + ')} → ${k}`);
   if(merged.length)add('warn','Codes de compte distincts fusionnés par Odoo',`Vérifié : après normalisation ces codes désignent le même compte Odoo.`,merged,'Compte');
-  const tiers4=[...accounts.keys()].filter(c=>!/^\d+$/.test(c)&&/^4[01]\d?[A-Z]/i.test(c));
+  const tiers4=[...accounts.keys()].filter(c=>!/^\d+$/.test(c)&&/^4[01]\d?[\s'’]*[A-Z]/i.test(c));
   if(tiers4.length)add('warn','Comptes de tiers individuels (401XXX / 411XXX)','Vérifié : Odoo crée un compte fournisseur ou client par tiers (type Fournisseurs / Clients, lettrable), mais aucun partenaire : pas de fiche tiers, balances âgées par compte seulement. Préférer le compte collectif d’Odoo (401100 / 411100 dans le plan FR) avec le tiers dans CompAuxNum.',tiers4,'Compte');
   const tiersQ=[...accounts.keys()].filter(c=>/^[09][A-Z]/i.test(c));
   if(tiersQ.length)add('odoo','Tiers placés dans CompteNum (préfixe 0 / 9, export type Cegid Quadra)','Vérifié : Odoo crée ces comptes en « Actif circulant », ni clients ni fournisseurs, non lettrables, sans partenaire. Les totaux 401 / 411 sont vides et les journaux de ventes et d’achats sont créés en « Divers ». Avant import : remplacer par le compte collectif d’Odoo, 401100 (préfixe 0) / 411100 (préfixe 9) dans le plan FR, et mettre le code du tiers dans CompAuxNum / CompAuxLib.',tiersQ,'Compte');
@@ -1378,17 +1378,19 @@ function analyse({name,rows:rows0,meta,isSample}){
   const dayN=d=>Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))/864e5,ymd=t=>new Date(t*864e5).toISOString().slice(0,10).replace(/-/g,'');
   const addY=(d,n)=>ymd(Date.UTC(+d.slice(0,4)+n,+d.slice(4,6)-1,+d.slice(6,8))/864e5);
   const isANrow=r=>anJournals.includes(String(r[F.JournalCode]??'').trim());
+  // Dates JJ/MM/AAAA (export Excel) : ramenées en AAAAMMJJ comme le fera le fichier de reprise, sinon deux exercices passent inaperçus et leurs écritures sont fusionnées.
+  const EDn=r=>normDate(String(r[F.EcritureDate]??'').trim()),dts=dates.length?dates:data.map(({r})=>EDn(r)).filter(isDate);
   let exos=[];
-  if(dates.length){const p0=dates.reduce((a,b)=>a<b?a:b),p1=dates.reduce((a,b)=>a>b?a:b);let st=[];
-    for(const d of [...new Set(data.filter(({r})=>isANrow(r)).map(({r})=>String(r[F.EcritureDate]??'').trim()).filter(isDate))].sort())if(!st.length||dayN(d)-dayN(st[st.length-1])>=300)st.push(d);
+  if(dts.length){const p0=dts.reduce((a,b)=>a<b?a:b),p1=dts.reduce((a,b)=>a>b?a:b);let st=[];
+    for(const d of [...new Set(data.filter(({r})=>isANrow(r)).map(({r})=>EDn(r)).filter(isDate))].sort())if(!st.length||dayN(d)-dayN(st[st.length-1])>=300)st.push(d);
     if(st.length<2&&cloture&&isDate(cloture)&&dayN(cloture)-dayN(p0)>458){st=[];let e=cloture;while(true){const s0=ymd(dayN(addY(e,-1))+1);st.unshift(s0);if(s0<=p0)break;e=ymd(dayN(s0)-1);}}
     if(st.length>=2)exos=st.map((d,i)=>({start:d,end:i<st.length-1?ymd(dayN(st[i+1])-1):p1,label:exLab(d,i<st.length-1?ymd(dayN(st[i+1])-1):addY(ymd(dayN(d)-1),1))}));}
   const exoOf=d=>{let k=0;for(let i=0;i<exos.length;i++)if(d>=exos[i].start)k=i;return k;};
-  if(exos.length>=2){const laterAN=data.filter(({r})=>isANrow(r)&&exoOf(String(r[F.EcritureDate]??'').trim())>0);
-    const seen=new Map(),coll=new Set();for(const {r} of data){const en=String(r[F.EcritureNum]??'').trim(),d=String(r[F.EcritureDate]??'').trim();if(!en||!isDate(d))continue;const k=String(r[F.JournalCode]??'').trim()+'/'+en,x=exoOf(d);if(seen.has(k)&&seen.get(k)!==x)coll.add(k);else if(!seen.has(k))seen.set(k,x);}
+  if(exos.length>=2){const laterAN=data.filter(({r})=>isANrow(r)&&exoOf(EDn(r))>0);
+    const seen=new Map(),coll=new Set();for(const {r} of data){const en=String(r[F.EcritureNum]??'').trim(),d=EDn(r);if(!en||!isDate(d))continue;const k=String(r[F.JournalCode]??'').trim()+'/'+en,x=exoOf(d);if(seen.has(k)&&seen.get(k)!==x)coll.add(k);else if(!seen.has(k))seen.set(k,x);}
     if(laterAN.length||coll.size)add('odoo','Plusieurs exercices dans le même fichier',`${exos.length} exercices : ${exos.map(e=>`${e.label} (${e.start} → ${e.end})`).join(', ')}. La norme prévoit un FEC par exercice. Vérifié sur Odoo 20 (import de plusieurs exercices) : ${laterAN.length?`les à-nouveaux des exercices suivants (${laterAN.length} lignes) s’ajoutent aux mouvements de l’exercice précédent, importés eux aussi — soldes de bilan et résultat comptés deux fois`:''}${laterAN.length&&coll.size?' ; ':''}${coll.size?`${coll.size} numéros de pièce (journal + EcritureNum) reviennent d’un exercice à l’autre et seraient fusionnés`:''}. Le fichier de reprise propose un préfixe par exercice et le retrait des à-nouveaux des exercices suivants.`,
-      data.filter(({r})=>{const d=String(r[F.EcritureDate]??'').trim();return isDate(d)&&((isANrow(r)&&exoOf(d)>0)||coll.has(String(r[F.JournalCode]??'').trim()+'/'+String(r[F.EcritureNum]??'').trim()));})
-        .map(({n,r})=>{const d=String(r[F.EcritureDate]??'').trim();return `${n} (${isANrow(r)&&exoOf(d)>0?'à-nouveaux ':''}${String(r[F.JournalCode]??'').trim()}/${String(r[F.EcritureNum]??'').trim()}, exercice ${exos[exoOf(d)].label})`;}),'Ligne');}
+      data.filter(({r})=>{const d=EDn(r);return isDate(d)&&((isANrow(r)&&exoOf(d)>0)||coll.has(String(r[F.JournalCode]??'').trim()+'/'+String(r[F.EcritureNum]??'').trim()));})
+        .map(({n,r})=>{const d=EDn(r);return `${n} (${isANrow(r)&&exoOf(d)>0?'à-nouveaux ':''}${String(r[F.JournalCode]??'').trim()}/${String(r[F.EcritureNum]??'').trim()}, exercice ${exos[exoOf(d)].label})`;}),'Ligne');}
   if(hasAN){const nAN=data.filter(({r})=>anJournals.includes(String(r[F.JournalCode]??'').trim())).length;add('warn','Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base',`Vérifié sur Odoo 20 : si l’exercice précédent est déjà (ou sera) importé, ses mouvements et ces à-nouveaux s’additionnent — soldes de bilan comptés deux fois (capital ×2, banque ×2…) et résultat N compté deux fois (compte 120/129 de l’AN + report automatique des comptes 6/7 par Odoo). L’assistant n’a pas d’option d’exclusion de journal : supprimer les ${nAN} lignes du journal ${anJournals.join(', ')} du fichier avant import, et n’importer les à-nouveaux que pour le premier exercice. Déposez les fichiers de tous les exercices ensemble pour le contrôle croisé.`,[],'Ligne');}
   if(hasAN&&dates.length){const d0=dates.reduce((a,b)=>a<b?a:b);const late=data.filter(({r})=>{if(!isANrow(r))return false;const d=String(r[F.EcritureDate]??'').trim();return d>(exos.length?exos[exoOf(d)].start:d0);});if(late.length)add('warn','À-nouveaux non datés au premier jour de l’exercice',`Ces lignes d’à-nouveaux sont datées après la première date du fichier (${d0}). Certains logiciels (Sage Génération Expert / Coala notamment) datent les à-nouveaux au jour de leur saisie. Vérifié : Odoo les importe à cette date : les soldes d’ouverture manquent sur les états arrêtés avant. Corriger EcritureDate au premier jour de l’exercice avant import.`,late.map(({n,r})=>`${n} (${String(r[F.EcritureDate]).trim()})`),'Ligne');}
   // À-nouveaux saisis dans un journal ordinaire (ex. OD, PieceRef « AN », libellé « report à nouveau ») : écritures datées du premier jour dont toutes les lignes le disent
@@ -1562,9 +1564,9 @@ function fixFEC(rows,hints){
   if(hints.excel)c('Lignes remises dans leur forme d’origine (« ; » et guillemets ajoutés par le tableur retirés)','fmt');
   if(hints.multiline)c('Cellules sur plusieurs lignes recollées sur une seule ligne (retour à la ligne remplacé par une espace)','fmt');
   const out=[];let srcD=0,srcC=0,srcN=0,addN=0,addD=0,addC=0;
-  // Lignes ajoutées dans la page (« Corriger ici ») : copiées de la ligne d’ancrage de l’écriture, insérées juste après elle
+  // Lignes ajoutées dans la page (« Corriger ici ») : copiées de la ligne d’ancrage de l’écriture (libellé d’écriture compris), insérées juste après elle
   const ADD=hints.adds||{},addRow=(a,r0)=>{const r=[...r0];const set=(k,v)=>{if(idx[k]>=0)r[idx[k]]=v;};
-    for(const k of ['CompAuxNum','CompAuxLib','EcritureLet','DateLet','Montantdevise','Idevise','EcritureLib'])set(k,'');
+    for(const k of ['CompAuxNum','CompAuxLib','EcritureLet','DateLet','Montantdevise','Idevise'])set(k,''); // EcritureLib gardé (libellé de l’écriture) : vide, la norme le refuse
     for(const k of ['CompteNum','CompteLib','EcritureLib'])if(a[k]!=null)set(k,a[k]);
     if(bnc){const d=parseAmt(a.Debit)||0;r[iM]=fmtA(d||parseAmt(a.Credit)||0);r[iS]=d?'D':'C';}else{set('Debit',a.Debit||'0,00');set('Credit',a.Credit||'0,00');}return r;};
   const seq=[];rows.slice(1).forEach((r,ri)=>{seq.push([r,ri+2,false]);const A=ADD[ri+2];if(A)A.forEach((a,j)=>seq.push([addRow(a,r),`${ri+2}+${j+1}`,true]));});
@@ -1596,7 +1598,7 @@ function fixFEC(rows,hints){
     // Correspondances de reprise
     const cn=o.CompteNum;const M=(field,old,nw,label)=>{corr.push([ln,field,old,nw]);c(label,'map');};
     if(/^[09][A-Za-z]/.test(cn)){const f=cn[0]==='0';const nw=f?PAY:RCV;nQuadra++;if(o.CompAuxNum)M('CompteNum',cn,nw,`Tiers sortis de CompteNum : 0… → ${PAY}, 9… → ${RCV}, code du tiers en compte auxiliaire`);else{M('CompteNum',cn,nw+' + CompAuxNum '+cn.slice(1),`Tiers sortis de CompteNum : 0… → ${PAY}, 9… → ${RCV}, code du tiers en compte auxiliaire`);o.CompAuxNum=cn.slice(1);o.CompAuxLib=o.CompteLib||cn.slice(1);}o.CompteNum=nw;o.CompteLib=f?'Fournisseurs':'Clients';}
-    else if(/^4[01]\d*[A-Za-z]/.test(cn)){const f=cn[1]==='0';const nw=f?PAY:RCV;nColl++;collAcc.add(cn);if(COLL){if(o.CompAuxNum)M('CompteNum',cn,nw,`Comptes de tiers individuels regroupés sur ${PAY} / ${RCV}, tiers en compte auxiliaire`);else{M('CompteNum',cn,nw+' + CompAuxNum '+cn,`Comptes de tiers individuels regroupés sur ${PAY} / ${RCV}, tiers en compte auxiliaire`);o.CompAuxNum=cn;o.CompAuxLib=o.CompteLib||cn;}o.CompteNum=nw;o.CompteLib=f?'Fournisseurs':'Clients';}}
+    else if(/^4[01]\d*[\s'’]*[A-Za-z]/.test(cn)){const f=cn[1]==='0';const nw=f?PAY:RCV;nColl++;collAcc.add(cn);if(COLL){if(o.CompAuxNum)M('CompteNum',cn,nw,`Comptes de tiers individuels regroupés sur ${PAY} / ${RCV}, tiers en compte auxiliaire`);else{M('CompteNum',cn,nw+' + CompAuxNum '+cn,`Comptes de tiers individuels regroupés sur ${PAY} / ${RCV}, tiers en compte auxiliaire`);o.CompAuxNum=cn;o.CompAuxLib=o.CompteLib||cn;}o.CompteNum=nw;o.CompteLib=f?'Fournisseurs':'Clients';}}
     else if(/^4[01]10*$/.test(cn)&&o.CompAuxNum&&cn.padEnd(6,'0')!==(cn[1]==='0'?PAY:RCV)){const nw=cn[1]==='0'?PAY:RCV;nColl++;collAcc.add(cn);if(COLL){M('CompteNum',cn,nw,`Comptes collectifs ${cn[1]==='0'?'fournisseurs':'clients'} reportés sur le compte par défaut d’Odoo (${nw}), comme les nouvelles factures`);o.CompteNum=nw;}else if(/^\d{1,5}$/.test(cn)){const nw=cn.padEnd(6,'0');M('CompteNum',cn,nw,'Codes de compte courts complétés à 6 chiffres');o.CompteNum=nw;}}
     else if(/^\d{1,5}$/.test(cn)){const nw=cn.padEnd(6,'0');M('CompteNum',cn,nw,'Codes de compte courts complétés à 6 chiffres');o.CompteNum=nw;}
     else if(/^\d{7,}$/.test(cn)&&/0$/.test(cn)){let k=cn;while(k.length>6&&k.endsWith('0'))k=k.slice(0,-1);if(k!==cn){M('CompteNum',cn,k,'Codes de compte longs ramenés à 6 chiffres (zéros finaux, comme le fait Odoo)');o.CompteNum=k;}}
@@ -2073,7 +2075,7 @@ function curIndex(R){if(!EDITS[R.name]&&!ADDS[R.name])return null;if(R._ci&&R._c
 function balSugg(R,I,rows,anc,ec,key){const S=[],a=Math.abs(ec),side=ec>0?'Credit':'Debit',sideT=ec>0?'au crédit':'au débit';
   const amt=(n,k)=>{const c=parseAmt(curVal(R,I,n,k));return isNaN(c)?0:c;};
   const L=rows.map(n=>({n,cn:curVal(R,I,n,'CompteNum'),d:amt(n,'Debit'),c:amt(n,'Credit')}));
-  const addL=cn=>()=>{const A=ADDS[R.name]=ADDS[R.name]||{};(A[anc]=A[anc]||[]).push({CompteNum:cn,CompteLib:cn?accLib(R,I,cn):'',EcritureLib:cn==='471000'?SUSP_LIB:'',Debit:side==='Debit'?fmtA(a):'0,00',Credit:side==='Credit'?fmtA(a):'0,00'});};
+  const addL=cn=>()=>{const A=ADDS[R.name]=ADDS[R.name]||{};(A[anc]=A[anc]||[]).push({CompteNum:cn,CompteLib:cn?accLib(R,I,cn):'',EcritureLib:cn==='471000'?SUSP_LIB:null,Debit:side==='Debit'?fmtA(a):'0,00',Credit:side==='Credit'?fmtA(a):'0,00'});};
   // Écriture coupée en deux par un code journal écrit autrement : écarts opposés sous le même numéro
   const t0=I.tot.get(key);if(t0&&t0.en)for(const [k2,t2] of I.tot){if(k2===key||t2.en!==t0.en||t2.jc===t0.jc)continue;const r2=I.by.e.get(k2)||[];let e2=0;for(const n of r2)e2+=amt(n,'Debit')-amt(n,'Credit');if(e2!==-ec)continue;
     const good=!t2.jc||(t0.jc&&(I.jcodes.get(t0.jc)||0)>=(I.jcodes.get(t2.jc)||0))?t0.jc:t2.jc,fix=good===t0.jc?r2:rows,bad=good===t0.jc?t2.jc:t0.jc;
