@@ -305,6 +305,36 @@ table.ctrl tfoot td{font-weight:600;border-bottom:0}
 .gloss{margin:0;display:grid;gap:6px;font-size:.92rem;max-width:75ch}
 .gloss dt{font-weight:600}
 .gloss dd{margin:0;color:var(--muted)}
+/* Onglet « Cas d’usage » : trois listes (corrigé tout seul, à corriger dans la page, signalé seulement), chaque ligne se déplie */
+.uses{display:grid;gap:16px}
+.ujump{display:flex;flex-wrap:wrap;gap:8px}
+.ujump a{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);text-decoration:none;font-size:.92rem;font-weight:600}
+.ujump a:hover{border-color:var(--accent)}
+.unum{display:inline-grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--sunk);color:var(--muted);font-size:.85rem;font-weight:700}
+.unum.u1{background:var(--ok-bg);color:var(--ok)}.unum.u2{background:var(--info-bg);color:var(--info)}.unum.u3{background:var(--warn-bg);color:var(--warn)}
+.uwords{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 18px}
+.uwords>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.uwords[open]>summary{margin-bottom:10px}
+.ulst{gap:6px;scroll-margin-top:16px}
+.usub{margin:0 0 6px;color:var(--muted);max-width:75ch;font-size:.94rem}
+.ugrp{margin:12px 0 2px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.uitem{border-top:1px solid var(--line)}
+.ugrp+.uitem{border-top:0}
+.uitem>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1rem 1fr;column-gap:8px;padding:9px 0}
+.uitem>summary::-webkit-details-marker{display:none}
+.uitem>summary::before{content:"";grid-row:1/3;width:.45em;height:.45em;margin:.5em 0 0 .15em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+.uitem[open]>summary::before{transform:rotate(45deg)}
+.uitem>summary b{font-weight:600}
+.uitem>summary span{color:var(--muted);font-size:.9rem}
+.uitem>summary:hover b{color:var(--accent)}
+.uitem>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.ubody{margin:0 0 12px 1.5rem;padding:10px 14px;border-left:3px solid var(--line);background:var(--sunk);border-radius:0 8px 8px 0;display:grid;gap:6px;max-width:75ch}
+.ubody p{margin:0;font-size:.92rem}
+.ubody b{font-weight:600}
+#uses1 .ubody{border-left-color:var(--ok)}#uses2 .ubody{border-left-color:var(--info)}#uses3 .ubody{border-left-color:var(--warn)}
+.uguard{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--ok-bg);font-size:.92rem;max-width:75ch}
+.uguard b{font-weight:700}
+.unote{margin:8px 0 0;color:var(--muted);font-size:.86rem;max-width:75ch}
 .slot .drop{padding:18px 14px}
 @media (max-width:760px){.inputs{grid-template-columns:1fr}}
 @media (max-width:600px){.files li{grid-template-columns:1fr}.files li>.btn{justify-self:start}.files li>.btns{flex-wrap:wrap;justify-content:flex-start}.todo li{grid-template-columns:1fr auto}.todo li .wtag{grid-column:1/-1;justify-self:start}.verdict,.fixbox{grid-template-columns:1fr}.vtime{text-align:left;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}.route li{grid-template-columns:2rem 1fr}.route em{grid-column:2}.passed{columns:1}}
@@ -538,6 +568,7 @@ if(/^https?:$/.test(location.protocol)&&!/[?&]sobre\b/.test(location.search)){do
   <button class="tab" id="tabBtnCheck" role="tab" type="button" aria-selected="true" aria-controls="tabCheck" data-tab="tabCheck">Contrôle du FEC</button>
   <button class="tab" id="tabBtnView" role="tab" type="button" aria-selected="false" aria-controls="tabView" data-tab="tabView" tabindex="-1">Lecture du FEC</button>
   <button class="tab" id="tabBtnMethod" role="tab" type="button" aria-selected="false" aria-controls="tabMethod" data-tab="tabMethod" tabindex="-1">Méthodologie avant import</button>
+  <button class="tab" id="tabBtnUses" role="tab" type="button" aria-selected="false" aria-controls="tabUses" data-tab="tabUses" tabindex="-1">Cas d’usage</button>
 </nav>
 
 <div class="tabpanel" id="tabCheck" role="tabpanel" aria-labelledby="tabBtnCheck">
@@ -642,6 +673,186 @@ if(/^https?:$/.test(location.protocol)&&!/[?&]sobre\b/.test(location.search)){do
 <div><dt>Compte archivé</dt><dd>Compte inactif dans Odoo, masqué dans la liste du plan comptable. Un FEC qui l’utilise peut échouer ou créer un compte archivé.</dd></div>
 <div><dt>Testeur DGFiP</dt><dd>Logiciel officiel Test Compta Démat, qui vérifie la forme du FEC. La page reprend ses contrôles.</dd></div>
 </dl>
+</div>
+</section>
+</div>
+<div class="tabpanel" id="tabUses" role="tabpanel" aria-labelledby="tabBtnUses" hidden>
+<section class="uses" id="uses">
+<p class="mlead">Tout ce que la page sait faire, rangé en trois listes : ce qu’elle corrige toute seule, ce que vous corrigez dans la page, et ce qu’elle signale seulement. Ouvrez une ligne pour voir le travail du logiciel et son utilité.</p>
+<nav class="ujump" aria-label="Les trois listes"><a href="#uses1"><span class="unum u1">1</span>Corrigé tout seul</a><a href="#uses2"><span class="unum u2">2</span>À corriger dans la page</a><a href="#uses3"><span class="unum u3">3</span>Signalé seulement</a></nav>
+
+<details class="uwords"><summary>Les mots utilisés ici</summary>
+<dl class="gloss">
+<div><dt>FEC</dt><dd>Le fichier qui contient toute la comptabilité d’une entreprise sur une année, ligne par ligne. Tout logiciel comptable sait le produire.</dd></div>
+<div><dt>Odoo</dt><dd>Le logiciel dans lequel on fait entrer cette comptabilité.</dd></div>
+<div><dt>Écriture</dt><dd>Une opération (une facture, un paiement…), écrite sur plusieurs lignes. Le total au débit doit être égal au total au crédit : on dit qu’elle est équilibrée.</dd></div>
+<div><dt>Compte</dt><dd>Le numéro qui dit où ranger un montant : 512000 pour la banque, 411000 pour les clients, 607000 pour les achats…</dd></div>
+<div><dt>Journal</dt><dd>Le carnet où sont rangées les écritures d’un même type : ventes, achats, banque…</dd></div>
+<div><dt>Lettrage</dt><dd>Le lien entre une facture et son paiement, marqué par une même lettre sur les deux lignes.</dd></div>
+<div><dt>À-nouveaux</dt><dd>Les soldes repris au premier jour de l’année, venant de l’année précédente.</dd></div>
+<div><dt>Fichier de reprise</dt><dd>Une copie du FEC préparée par la page pour qu’Odoo l’accepte. Le FEC d’origine reste intact : c’est lui le document officiel.</dd></div>
+</dl></details>
+
+<div class="mstep ulst" id="uses1">
+<h2><span class="unum u1" aria-hidden="true">1</span>Corrigé tout seul</h2>
+<p class="usub">Ces problèmes feraient refuser le fichier par Odoo. La page les corrige d’elle-même dans le fichier de reprise : il suffit de le télécharger et de l’importer.</p>
+
+<h3 class="ugrp">Bloque l’import</h3>
+<details class="uitem"><summary><b>Mauvais séparateur de colonnes</b><span>Les colonnes ne sont pas séparées comme Odoo l’attend.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle repère le caractère qui sépare les colonnes (point-virgule, virgule…) et réécrit le fichier avec des tabulations. Elle retire aussi les séparateurs glissés dans un libellé, comme « Dupont | Fils », qui décaleraient toutes les colonnes de la ligne.</p>
+<p><b>À quoi ça sert.</b> Odoo ne lit que les fichiers séparés par des tabulations ou par des barres « | ». Sinon il refuse tout le fichier.</p></div></details>
+<details class="uitem"><summary><b>Lignes vides ou titres répétés</b><span>Une ligne vide, ou la ligne des titres de colonnes au milieu du fichier.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle supprime ces lignes. Elles ne contiennent aucune donnée.</p>
+<p><b>À quoi ça sert.</b> Une seule ligne vide fait échouer tout un paquet de 1 000 lignes, et Odoo affiche « Aucune donnée importée » sans dire pourquoi.</p></div></details>
+<details class="uitem"><summary><b>Titres de colonnes hors norme</b><span>Les 18 colonnes obligatoires sont mal nommées, dans le désordre ou incomplètes.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle remet les 18 colonnes prévues par la loi, avec leur nom exact et dans le bon ordre.</p>
+<p><b>À quoi ça sert.</b> Odoo cherche chaque colonne par son nom. S’il ne la trouve pas, il refuse le fichier.</p></div></details>
+<details class="uitem"><summary><b>Fichier passé par Excel</b><span>FEC fourni en .xlsx, ou ouvert puis réenregistré dans Excel.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle lit le fichier Excel et écrit un fichier texte. Si Excel a ajouté des « ; » en fin de ligne ou des guillemets, elle les retire pour retrouver chaque ligne telle qu’elle était.</p>
+<p><b>À quoi ça sert.</b> Odoo n’accepte que le fichier texte, et refuse les lignes abîmées par Excel.</p></div></details>
+<details class="uitem"><summary><b>Dates au mauvais format</b><span>« 15/01/2025 » au lieu de « 20250115 ».</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle réécrit chaque date dans le format attendu : année, mois, jour, sans séparateur. La date reste la même.</p>
+<p><b>À quoi ça sert.</b> Odoo ne reconnaît pas les autres formats et refuse la ligne.</p></div></details>
+<details class="uitem"><summary><b>Montants mal écrits</b><span>« 1 035.46 » au lieu de « 1035,46 ».</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle réécrit le même montant avec une virgule et sans espace entre les milliers. Un fichier qui donne un montant et un sens (D ou C) est remis en deux colonnes, débit et crédit. Les totaux sont recomptés au centime près.</p>
+<p><b>À quoi ça sert.</b> Odoo refuse les montants écrits avec un point ou des espaces.</p></div></details>
+<details class="uitem"><summary><b>Guillemets et retours à la ligne dans les textes</b><span>Un libellé entre guillemets, parfois coupé sur deux lignes.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle retire les guillemets et remet sur une seule ligne un libellé coupé en deux par un retour à la ligne.</p>
+<p><b>À quoi ça sert.</b> Odoo croit qu’une nouvelle ligne commence au milieu du libellé, et refuse le fichier.</p></div></details>
+<details class="uitem"><summary><b>Caractères interdits dans un numéro de compte</b><span>Une apostrophe, une espace ou un accent dans le code d’un compte.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle retire ces caractères : « 706 000 » devient « 706000 ». Chaque changement est listé ligne par ligne.</p>
+<p><b>À quoi ça sert.</b> Odoo refuse de créer un compte dont le code contient ces caractères.</p></div></details>
+<details class="uitem"><summary><b>Nouveaux comptes sans nom</b><span>Un compte à créer dont le nom est vide.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle reprend le nom de ce compte sur une autre ligne du fichier. À défaut, elle écrit « Compte » suivi du numéro.</p>
+<p><b>À quoi ça sert.</b> Odoo ne crée pas un compte sans nom.</p></div></details>
+<details class="uitem"><summary><b>Deux comptes de banque portent le même nom</b><span>Par exemple deux comptes « Banque » à créer.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle ajoute le numéro du compte à son nom : « Banque (512100) ».</p>
+<p><b>À quoi ça sert.</b> Odoo crée un journal de banque pour chaque compte de banque, et refuse deux journaux au même nom.</p></div></details>
+<details class="uitem"><summary><b>Code de journal déjà pris par Odoo</b><span>Le FEC utilise un code qu’Odoo réserve à autre chose (BNK2, INV…).</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle renomme le journal du FEC en ajoutant un F : « BNK2 » devient « BNK2F ».</p>
+<p><b>À quoi ça sert.</b> Sinon Odoo refuse le paquet, ou range les écritures dans son propre journal : un inventaire « INV » finirait dans les factures clients « INV ».</p></div></details>
+
+<h3 class="ugrp">Ne bloque pas, mais fausserait les chiffres</h3>
+<details class="uitem"><summary><b>Un compte par client ou par fournisseur</b><span>Le FEC a un compte 411DUPONT, 411MARTIN… au lieu d’un compte clients unique.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle range tous les clients sur un seul compte clients (411100) et tous les fournisseurs sur un seul compte fournisseurs (401100). Chaque client garde son code et devient une fiche client dans Odoo. Option active par défaut, que l’on peut décocher ou régler sur d’autres comptes.</p>
+<p><b>À quoi ça sert.</b> Sinon Odoo crée des centaines de comptes et aucune fiche client : pas de relances, pas de suivi des impayés par client.</p></div></details>
+<details class="uitem"><summary><b>Numéros de compte trop courts ou trop longs</b><span>« 5120 » ou « 51200000 » au lieu de « 512000 ».</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle complète les numéros courts à 6 chiffres et retire les zéros en trop à la fin des numéros longs, comme le fait Odoo.</p>
+<p><b>À quoi ça sert.</b> Le plan comptable reste cohérent : pas de comptes « 5120 » et « 512000 » côte à côte.</p></div></details>
+<details class="uitem"><summary><b>Numéros d’écriture absents</b><span>Les lignes n’indiquent pas à quelle écriture elles appartiennent.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle regroupe les lignes d’une même pièce (même journal, même référence, même date) et leur donne un numéro, seulement si chaque groupe est équilibré.</p>
+<p><b>À quoi ça sert.</b> Sinon Odoo colle ensemble des opérations différentes qui portent la même référence.</p></div></details>
+<details class="uitem"><summary><b>Une même lettre de lettrage pour plusieurs clients</b><span>La lettre « A » relie la facture d’un client et le paiement d’un autre.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle ajoute le code du client devant la lettre : « A » devient « DUPONT-A ».</p>
+<p><b>À quoi ça sert.</b> Sinon Odoo relie entre elles des factures et des paiements de clients différents.</p></div></details>
+<details class="uitem"><summary><b>Symbole € qui disparaît</b><span>Fichier enregistré dans un ancien format Windows.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle enregistre le fichier de reprise en UTF-8, le format de texte actuel.</p>
+<p><b>À quoi ça sert.</b> Odoo lit bien les accents, mais le symbole € disparaîtrait sans prévenir.</p></div></details>
+
+<h3 class="ugrp">Sur demande, en cochant une option</h3>
+<details class="uitem"><summary><b>Importer plusieurs années à la suite</b><span>Plusieurs FEC dans la même base Odoo, ou plusieurs années dans un seul FEC.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle ajoute l’année devant chaque numéro de pièce (« VT 12 » devient « VT 2025-12 ») et retire les à-nouveaux des années suivantes, seulement s’ils sont équilibrés. Plusieurs FEC déposés ensemble peuvent sortir en un seul fichier de reprise.</p>
+<p><b>À quoi ça sert.</b> Sinon Odoo mélange les pièces de deux années qui ont le même numéro, et compte deux fois les soldes de début d’année.</p></div></details>
+<details class="uitem"><summary><b>TVA sur encaissements</b><span>L’entreprise déclare la TVA quand elle est payée, pas quand elle facture.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle retire les factures pas encore payées en fin d’année et prépare la liste des factures à recréer dans Odoo avec leur numéro d’origine (factures_a_recreer.xlsx).</p>
+<p><b>À quoi ça sert.</b> Odoo doit connaître ces factures pour déclarer leur TVA au moment du paiement.</p></div></details>
+
+<div class="uguard"><b>Ce que la page ne touche jamais.</b> Les montants, le sens (débit ou crédit), les dates et les devises ne changent pas, sauf si vous les corrigez vous-même (liste 2). Aucune ligne n’est retirée, sauf par les deux options ci-dessus. Chaque changement de code est listé dans la table de correspondance, avec l’ancienne et la nouvelle valeur. Avant le téléchargement, la page recompte les lignes et les totaux au centime : au moindre écart, le téléchargement est bloqué.</div>
+</div>
+
+<div class="mstep ulst" id="uses2">
+<h2><span class="unum u2" aria-hidden="true">2</span>À corriger dans la page</h2>
+<p class="usub">La page ne peut pas deviner la bonne valeur : vous la choisissez ou la saisissez, souvent proposée d’avance. La correction va dans le fichier de reprise, jamais dans le FEC d’origine, et chaque saisie s’annule d’un clic.</p>
+
+<h3 class="ugrp">Bloque l’import : « Corriger ici », sous le point</h3>
+<details class="uitem"><summary><b>Écriture dont le débit ne vaut pas le crédit</b><span>L’opération n’est pas équilibrée : il manque un montant d’un côté.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle calcule l’écart et propose une piste quand elle en trouve une : TVA oubliée (l’écart vaut 20 %, 10 %, 5,5 % ou 2,1 % des ventes ou des charges de l’écriture), ligne passée du mauvais côté (son montant vaut la moitié de l’écart), ligne qui porte à la fois un débit et un crédit, code journal qui coupe l’écriture en deux, écart d’arrondi d’un euro au plus. Vous pouvez aussi changer un montant, ajouter ou retirer une ligne. Un bouton place tous les écarts sur un compte d’attente (471000) en un clic. « Tout annuler » revient à l’écriture d’origine.</p>
+<p><b>À quoi ça sert.</b> Odoo arrête l’import dès qu’une écriture n’est pas équilibrée. Le compte d’attente permet d’importer quand même : le comptable régularise ensuite.</p></div></details>
+<details class="uitem"><summary><b>Dates qui n’existent pas</b><span>Un 30 février, un 31 avril.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle propose la date des autres lignes de la même écriture, sinon le dernier jour du mois (28 ou 29 février).</p>
+<p><b>À quoi ça sert.</b> Odoo refuse une date impossible.</p></div></details>
+<details class="uitem"><summary><b>Lignes sans date</b><span>Ni date d’écriture ni date de pièce.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle propose la date des autres lignes de la même écriture, ou vous la saisissez.</p>
+<p><b>À quoi ça sert.</b> Sans date, Odoo ne sait pas où ranger la ligne et s’arrête.</p></div></details>
+<details class="uitem"><summary><b>Code journal mal saisi ou absent</b><span>« VTE » au milieu des lignes « VT », ou une ligne sans journal.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle liste les codes en cause et propose le bon. Un clic corrige toutes les lignes concernées.</p>
+<p><b>À quoi ça sert.</b> Sinon Odoo coupe l’écriture entre deux journaux, et chaque moitié devient déséquilibrée. Une ligne sans journal est refusée.</p></div></details>
+<details class="uitem"><summary><b>Montants illisibles</b><span>Un montant qui n’est pas un nombre, comme « 1O0,00 » écrit avec la lettre O.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle montre la valeur fautive et vous laisse saisir le bon montant.</p>
+<p><b>À quoi ça sert.</b> Odoo refuse la ligne.</p></div></details>
+<p class="unote">Au-delà de 40 lignes pour un même point (sauf pour les écritures déséquilibrées), « Corriger ici » n’est plus proposé : mieux vaut un nouvel export du client.</p>
+
+<h3 class="ugrp">N’importe quelle ligne : depuis la Lecture du FEC</h3>
+<details class="uitem"><summary><b>Corriger une ligne à la main</b><span>Pour ce qui ne bloque pas mais fausserait les chiffres, ou toute autre retouche.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Dans l’onglet « Lecture du FEC », cliquer sur une ligne puis « Corriger cette ligne » ouvre ses 18 champs. Quelques valeurs sont proposées : le code devise officiel au lieu de « € », ou la date des autres lignes de l’écriture quand une date est invalide. Utile par exemple pour un montant négatif, un débit et un crédit sur la même ligne, une devise mal écrite, une écriture étalée sur plusieurs mois, un numéro de compte en lettres.</p>
+<p><b>À quoi ça sert.</b> Ces points ne bloquent pas l’import et peuvent être voulus par le client : la page les signale (liste 3) et vous laisse décider de les corriger, ligne par ligne.</p></div></details>
+</div>
+
+<div class="mstep ulst" id="uses3">
+<h2><span class="unum u3" aria-hidden="true">3</span>Signalé seulement</h2>
+<p class="usub">La page ne peut pas corriger ces points : ils se règlent dans Odoo ou chez le client. Elle dit quoi faire et où, avec les comptes ou les lignes en cause.</p>
+
+<h3 class="ugrp">Bloque l’import, à régler dans Odoo</h3>
+<details class="uitem"><summary><b>Comptes archivés dans Odoo</b><span>Le FEC utilise un compte qui existe mais qui est masqué dans Odoo.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle compare le FEC au plan comptable de la base Odoo (les exports déposés dans l’encart 2, sinon le plan Odoo standard) et affiche les numéros des comptes à réactiver.</p>
+<p><b>À quoi ça sert.</b> Odoo ne voit pas un compte archivé : l’import échoue. Il suffit de le désarchiver avant l’import.</p></div></details>
+<details class="uitem"><summary><b>Comptes qui seront créés archivés</b><span>Odoo va créer ces comptes, mais masqués.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle prévoit quels nouveaux comptes Odoo créera masqués (il copie un compte voisin qui l’est) et les liste.</p>
+<p><b>À quoi ça sert.</b> Il faut les désarchiver juste après l’import, sinon Odoo refuse de valider les pièces qui les utilisent.</p></div></details>
+<details class="uitem"><summary><b>Comptes « hors bilan »</b><span>Des comptes de suivi, à part de la comptabilité, mêlés aux autres ou lettrés.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> D’après le plan comptable exporté de la base Odoo, elle repère les pièces qui mêlent ces comptes à d’autres, ou qui les lettrent.</p>
+<p><b>À quoi ça sert.</b> Odoo refuse ces pièces. Il faut changer le type de ces comptes dans Odoo avant l’import.</p></div></details>
+
+<h3 class="ugrp">Bloque l’import, seul le client peut corriger</h3>
+<details class="uitem"><summary><b>Fichier abîmé</b><span>Des lignes avec trop ou pas assez de colonnes, ou un en-tête qui mélange deux séparateurs.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle donne les numéros des lignes en cause.</p>
+<p><b>À quoi ça sert.</b> Impossible de deviner où une colonne a disparu : il faut un nouvel export du logiciel d’origine. Le délai est souvent de plusieurs jours, autant le demander tout de suite.</p></div></details>
+<details class="uitem"><summary><b>Pièces impossibles à reconstituer</b><span>Pas de numéro d’écriture, et les lignes regroupées ne s’équilibrent pas.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle tente de regrouper les lignes par pièce et signale les groupes qui ne tombent pas juste.</p>
+<p><b>À quoi ça sert.</b> Odoo s’arrêterait sur ces groupes. Seul un export avec les numéros d’écriture règle le problème.</p></div></details>
+<details class="uitem"><summary><b>Trop de comptes de banque à créer</b><span>Plus de comptes de banque ou de caisse nouveaux que de journaux de banque possibles.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle compte les comptes de banque que l’import va créer.</p>
+<p><b>À quoi ça sert.</b> Odoo ouvre un journal par compte de banque et ne sait pas aller au-delà de 99. Il faut regrouper ces comptes avec le comptable avant l’import.</p></div></details>
+
+<h3 class="ugrp">Ne bloque pas, pour information</h3>
+<details class="uitem"><summary><b>Chiffres qui seraient faussés</b><span>L’import passe, mais certains totaux seraient faux.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle signale, en bas du rapport : montants négatifs, débit et crédit sur la même ligne, montants à 3 décimales, devises mal écrites ou étrangères, écritures étalées sur plusieurs mois, numéros de compte en lettres, à-nouveaux datés en cours d’année ou en double, écritures datées hors de l’année, plusieurs années dans un seul FEC, deux fichiers sur la même période.</p>
+<p><b>À quoi ça sert.</b> Savoir ce qui sera à revoir. Ce n’est pas forcément une erreur : le client l’a peut-être voulu. Une partie se corrige ligne par ligne depuis la Lecture du FEC (liste 2).</p></div></details>
+<details class="uitem"><summary><b>À vérifier après l’import</b><span>Ce qu’Odoo va créer ou regrouper de lui-même.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle annonce les comptes et les journaux qu’Odoo va créer et leur type, les codes qui deviendront un même compte, les lettrages incomplets ou sans contrepartie, les écarts de change.</p>
+<p><b>À quoi ça sert.</b> Contrôler en quelques minutes, juste après l’import, que tout est rangé au bon endroit.</p></div></details>
+<details class="uitem"><summary><b>Points comptables à regarder</b><span>Ce qui semble bizarre sans empêcher l’import.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle relève les taux de TVA inhabituels, les ventes au sens inversé, les écritures dans le mauvais journal, les lignes clients ou fournisseurs sans tiers, les écritures peut-être en double…</p>
+<p><b>À quoi ça sert.</b> Donner des pistes au comptable. La page ne fait pas son travail : elle ne corrige rien de cela.</p></div></details>
+<details class="uitem"><summary><b>Conformité fiscale</b><span>Le FEC serait-il accepté par l’administration ?</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle refait les contrôles du logiciel officiel de l’administration fiscale (Test Compta Démat) et donne son verdict.</p>
+<p><b>À quoi ça sert.</b> Savoir si le logiciel du client produit un FEC conforme. Cela ne change rien pour Odoo.</p></div></details>
+<details class="uitem"><summary><b>Précautions d’import</b><span>Fichier très gros, import sans retour arrière, contrôle sans le plan du client.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle rappelle de découper un très gros fichier, de travailler sur une copie de test, et de déposer le plan comptable de la base Odoo si ce n’est pas fait.</p>
+<p><b>À quoi ça sert.</b> Odoo enregistre par paquets de 1 000 lignes : un import raté laisse des données à moitié importées.</p></div></details>
+</div>
+
+<div class="mstep ulst">
+<h2><span class="unum" aria-hidden="true">+</span>Et aussi</h2>
+<details class="uitem"><summary><b>Verdict et temps estimé</b><span>Importable ou non, et combien de temps il faut prévoir.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle donne un verdict en une phrase, dit où se règle chaque point (ici, dans Odoo ou chez le client) et estime le temps de travail du consultant.</p>
+<p><b>À quoi ça sert.</b> Savoir d’un coup d’œil si l’import est possible aujourd’hui, et chiffrer la reprise.</p></div></details>
+<details class="uitem"><summary><b>Lecture du FEC</b><span>Toutes les lignes du fichier, en couleur.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle affiche le fichier comme un tableau, colore les lignes qui posent problème et montre, pour chaque ligne, ce qui ne va pas et la correction faite. Chaque ligne peut s’y corriger à la main.</p>
+<p><b>À quoi ça sert.</b> Voir les données elles-mêmes, sans ouvrir le fichier dans un autre logiciel.</p></div></details>
+<details class="uitem"><summary><b>Balance d’ouverture</b><span>Une autre façon de reprendre la comptabilité.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle prépare un fichier avec les soldes de chaque compte au premier jour (balance_ouverture.xlsx), les clients et fournisseurs repris pièce par pièce, et le fichier des tiers à importer avant (tiers.xlsx).</p>
+<p><b>À quoi ça sert.</b> Démarrer dans Odoo sans tout l’historique, quand le FEC demande trop de corrections.</p></div></details>
+<details class="uitem"><summary><b>Contrôle après import</b><span>Les totaux à retrouver dans Odoo.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle donne, journal par journal, le nombre d’écritures et les totaux au débit et au crédit.</p>
+<p><b>À quoi ça sert.</b> Comparer avec Odoo avant de valider : un écart signale des pièces fusionnées, oubliées ou en double.</p></div></details>
+<details class="uitem"><summary><b>Plusieurs FEC à la fois</b><span>Plusieurs années ou plusieurs morceaux d’une même année.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle les contrôle ensemble, repère les pièces en double d’un fichier à l’autre et donne l’ordre d’import.</p>
+<p><b>À quoi ça sert.</b> Éviter de compter deux fois la même opération.</p></div></details>
+<details class="uitem"><summary><b>Rapport à partager</b><span>Le résultat en texte.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> « Copier le rapport » met tout le résultat dans le presse-papiers.</p>
+<p><b>À quoi ça sert.</b> Le coller dans un mail au client ou dans un ticket.</p></div></details>
+<p class="unote">Rien ne quitte votre poste : le fichier est lu et corrigé dans le navigateur, même hors ligne.</p>
 </div>
 </section>
 </div>

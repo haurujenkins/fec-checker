@@ -16,6 +16,7 @@ const IC={
   tabCheck:'<path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6l7-3z"/><path d="M9 11.8l2.2 2.2 4.3-4.4"/>',
   tabView:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/>',
   tabMethod:'<path d="M4 6.5L5.5 8 8 5.5M4 12.5L5.5 14 8 11.5M4 18.5L5.5 20 8 17.5M11.5 7H20M11.5 13H20M11.5 19H20"/>',
+  tabUses:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',
   lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   down:'<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/>',
   sun:'<circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
@@ -47,7 +48,8 @@ if(resbar)tb.append(resbar);
 const TT={
   tabCheck:['Contrôle du FEC','Verdict, points à régler et fichier de reprise, avant l’import dans Odoo.'],
   tabView:['Lecture du FEC','Toutes les lignes du fichier, reliées aux constats du contrôle.'],
-  tabMethod:['Méthodologie avant import','Les étapes avant, pendant et après l’import, et le cadre légal.']
+  tabMethod:['Méthodologie avant import','Les étapes avant, pendant et après l’import, et le cadre légal.'],
+  tabUses:['Cas d’usage','Tout ce que la page sait faire : corrigé tout seul, à corriger dans la page, signalé seulement.']
 };
 let curTab='';
 function syncTab(){
