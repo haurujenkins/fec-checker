@@ -25,18 +25,21 @@ Une page web autonome (`index.html`) qui contrôle un Fichier des Écritures Com
 
 Chaque chemin de menu Odoo cité par la page (« Comptabilité › Configuration › Plan comptable », « Action › Désarchiver »…) est affiché comme une étiquette. Si la capture correspondante est présente dans `captures/`, elle s'affiche au survol (au toucher sur mobile). Onze captures sont fournies (Odoo 20), avec un encadré rouge sur l'endroit où cliquer ; liste : `captures/LISEZMOI.md`. Pour garder les captures hors ligne, télécharger le dépôt complet plutôt que `index.html` seul.
 
-## Versions et confidentialité
+## Deux présentations
 
-Le fichier `index.html` de chaque version est joint à sa [Release](https://github.com/haurujenkins/fec-checker/releases/latest) : il fonctionne hors ligne, sans aucun autre fichier. Le numéro de version s'affiche en bas de la page ; les nouveautés de chaque version sont dans [`docs/versions.md`](docs/versions.md).
+- **Le fichier seul** (`index.html` téléchargé depuis la dernière [Release](https://github.com/haurujenkins/fec-checker/releases/latest)) : habillage sobre, fonctionne hors ligne, sans aucun autre fichier.
+- **La version en ligne** : habillage « application » (barre latérale, lecture du FEC en pleine largeur). Ajouter `?sobre` à l'adresse pour retrouver l'habillage sobre.
 
-Le FEC et les exports Odoo restent dans le navigateur et ne sont jamais envoyés ; la page charge seulement la bibliothèque de lecture Excel (cdnjs) et les polices (Google Fonts).
+Les deux font exactement les mêmes contrôles et produisent le même fichier de reprise. Le FEC et les exports Odoo restent dans le navigateur et ne sont jamais envoyés ; la page charge seulement la bibliothèque de lecture Excel (cdnjs) et les polices (Google Fonts).
+
+Le numéro de version s'affiche en bas de la page ; les nouveautés de chaque version sont dans [`docs/versions.md`](docs/versions.md).
 
 ## Ce que la page rend
 
 - **Un verdict fiscal** : accepté ou refusé par le testeur officiel de la DGFiP (Test Compta Démat 1.00.10b), dont les contrôles sont repris fidèlement depuis son code source (en-tête, nombre de champs, champs obligatoires, montants, dates, alertes), avec les écarts à l'arrêté que ce testeur ne contrôle pas (nom du fichier, séparateur, dates inexistantes au calendrier).
 - **Un verdict pour l'import Odoo** : importable tel quel, importable avec le fichier de reprise, à corriger avant import, ou FEC déconseillé en l'état. Avec un temps estimé (indicatif) et le délai client quand une correction dépend du logiciel d'origine.
 - **Un parcours en étapes** et les points regroupés par endroit où agir : corrigé automatiquement, dans Odoo avant l'import, à la source, dans Odoo après l'import. Chaque point est expliqué simplement, avec la marche à suivre.
-- **Un fichier de reprise pour Odoo** (pas un FEC : le FEC d'origine reste la seule pièce légale, à conserver). Il ne change ni montant, ni sens, ni date d'écriture, ni devise, n'ajoute ni ne retire aucune ligne : seulement l'écriture technique (encodage, séparateur, en-tête, guillemets, espaces, virgule décimale, dates AAAAMMJJ) et des correspondances de reprise listées ligne à ligne (codes de compte, tiers rangés dans CompteNum, code journal en collision, numéros d'écriture reconstituables, libellés vides). Contrôle d'intégrité au centime ; téléchargement soumis à validation des correspondances par l'expert-comptable. Le fichier est réanalysé : la page affiche ce qui reste.
+- **Un fichier de reprise pour Odoo** (pas un FEC : le FEC d'origine reste la seule pièce légale, à conserver). Il ne change ni montant, ni sens, ni date d'écriture, ni devise, n'ajoute ni ne retire aucune ligne : seulement l'écriture technique (encodage, séparateur, en-tête, guillemets, espaces, virgule décimale, dates AAAAMMJJ) et des correspondances de reprise listées ligne à ligne (codes de compte, tiers rangés dans CompteNum, code journal en collision, numéros d'écriture reconstituables, libellés vides). Contrôle d'intégrité au centime. Le fichier est réanalysé : la page affiche ce qui reste.
 - **Un onglet « Lecture du FEC »** : le fichier en tableau (colonnes nommées, dates JJ/MM/AAAA, montants alignés, écritures regroupées avec leur équilibre). Les lignes et les cellules concernées par un constat sont colorées selon leur effet (bloque l'import, importé mais faussé ou à vérifier, norme DGFiP ou information). Filtres : seulement les lignes en erreur, un constat, un journal, une recherche. Chaque constat du rapport a un lien « Voir dans le FEC », et chaque ligne renvoie à l'explication dans le rapport. Tableau virtualisé (pagination au-delà de 200 000 lignes) : il reste fluide sur de gros fichiers. L'onglet ne recalcule rien : il relie chaque constat aux lignes qu'il cite.
 - **Une balance d'ouverture** au format import Odoo (pièce comptable + fichier des tiers, clients et fournisseurs repris pièce par pièce) quand le FEC ne vaut pas la peine d'être corrigé. À faire valider : elle doit reprendre exactement la balance de clôture.
 

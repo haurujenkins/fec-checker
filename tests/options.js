@@ -66,7 +66,7 @@ let n=0;const ok=(t,f)=>{f();n++;console.log('✓ '+t);};
   ok('deux exercices : verdicts « Importable avec le fichier de reprise »',()=>assert.deepStrictEqual(Rs.map(r=>T_.planOf(r).title),['Importable avec le fichier de reprise','Importable avec le fichier de reprise']));
   ok('deux exercices : points croisés non dupliqués après un changement d’option',()=>{const n0=B.issues.length;set(B,{prefixOn:true});assert.strictEqual(T_.reports()[1].issues.length,n0);});
   let B2=set(B,{dropAN:false});
-  ok('deux exercices : décocher le retrait remet le point à corriger, le choix est gardé',()=>{assert.strictEqual(lines(B2).filter(l=>l[0]==='AN').length,4);assert.strictEqual(T_.planOf(B2).title,'À corriger avant import');T_.render(T_.reports());assert.strictEqual(T_.reports()[1]._opts.dropAN,false);});
+  ok('deux exercices : décocher le retrait remet le point (pour information : il ne bloque pas l’import), le choix est gardé',()=>{assert.strictEqual(lines(B2).filter(l=>l[0]==='AN').length,4);const P2=T_.planOf(B2);assert.strictEqual(P2.title,'Importable avec le fichier de reprise');assert.ok(P2.g.source.some(i=>i.an),'le point des à-nouveaux en double est de nouveau listé');T_.render(T_.reports());assert.strictEqual(T_.reports()[1]._opts.dropAN,false);});
   B2=set(B2,{prefixOn:false});
   ok('deux exercices : un seul fichier préfixé suffit à séparer les pièces',()=>{const a=nums(T_.reports()[0]);assert.ok(![...nums(B2)].some(k=>a.has(k)));});
   set(T_.reports()[0],{prefixOn:false});
@@ -240,6 +240,12 @@ let n=0;const ok=(t,f)=>{f();n++;console.log('✓ '+t);};
   fs.writeFileSync(FD2,[H,...bodyD,...bodyD.map(l=>l.replace(/\|(2023|2024)(\d{4})\|/g,(m,y,md)=>'|'+(+y+1)+md+'|'))].join('\r\n')+'\r\n');
   [R]=await load([FD2]);
   ok('fichier à deux exercices décalés : préfixes « 2324- » et « 2425- »',()=>assert.deepStrictEqual([...new Set(lines(R).filter(l=>l[0]==='VT').map(l=>l[2].split('-')[0]))],['2324','2425']));
+
+  // Le même fichier à deux exercices, dates en JJ/MM/AAAA (export Excel) : mêmes exercices trouvés, mêmes préfixes
+  const FD3=path.join(tmp,'123456789FEC20250930.txt');
+  fs.writeFileSync(FD3,fs.readFileSync(FD2,'utf8').replace(/\|(\d{4})(\d{2})(\d{2})(?=\|)/g,'|$3/$2/$1'));
+  [R]=await load([FD3]);
+  ok('deux exercices, dates JJ/MM/AAAA : signalés, préfixes « 2324- » et « 2425- »',()=>{assert.ok(R.issues.some(i=>/^Plusieurs exercices dans le même fichier/.test(i.title)));assert.deepStrictEqual([...new Set(lines(R).filter(l=>l[0]==='VT').map(l=>l[2].split('-')[0]))],['2324','2425']);});
 
   fs.rmSync(tmp,{recursive:true,force:true});
   console.log(`\n${n} vérifications réussies`);

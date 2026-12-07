@@ -9,7 +9,8 @@
     "[info] Type prévu des journaux créés",
     "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
     "[info] Import Odoo : non atomique et à relancer proprement",
-    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base"
+    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base",
+    "[info] FEC partiel : l’exercice n’est pas complet"
    ]
   }
  ],
@@ -23,7 +24,26 @@
     "[info] Type prévu des journaux créés",
     "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
     "[info] Import Odoo : non atomique et à relancer proprement",
-    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base"
+    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base",
+    "[info] FEC partiel : l’exercice n’est pas complet"
+   ]
+  }
+ ],
+ "tests/fixtures/999999998FEC20261231.txt": [
+  {
+   "name": "999999998FEC20261231.txt",
+   "verdict": "Importable tel quel",
+   "issues": [
+    "[warn] EcritureLet sans DateLet (2)",
+    "[warn] ValidDate antérieure à EcritureDate (4)",
+    "[info] Écritures déséquilibrées qui se compensent le même jour (2)",
+    "[info] Comptes absents du plan comptable Odoo par défaut (seront créés) (1)",
+    "[warn] Journaux qui seront créés avec un type différent de leur libellé (2)",
+    "[info] Type prévu des journaux créés",
+    "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
+    "[info] Import Odoo : non atomique et à relancer proprement",
+    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base",
+    "[info] FEC partiel : l’exercice n’est pas complet"
    ]
   }
  ],
@@ -98,7 +118,7 @@
  "tests/fixtures/U04_virgule.txt": [
   {
    "name": "U04_virgule.txt",
-   "verdict": "FEC déconseillé en l’état",
+   "verdict": "À corriger avant import",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[err] Séparateur « , » non autorisé",
@@ -308,7 +328,7 @@
  "tests/fixtures/U18_utf16.txt": [
   {
    "name": "U18_utf16.txt",
-   "verdict": "FEC déconseillé en l’état",
+   "verdict": "À corriger avant import",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[err] En-tête non conforme",
@@ -450,7 +470,7 @@
  "tests/fixtures/corr_devise.txt": [
   {
    "name": "corr_devise.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[odoo] Montantdevise ≠ Débit − Crédit en EUR (2)",
@@ -463,10 +483,28 @@
    ]
   }
  ],
+ "tests/fixtures/dates_jjmm_chrono.txt": [
+  {
+   "name": "dates_jjmm_chrono.txt",
+   "verdict": "Importable avec le fichier de reprise",
+   "issues": [
+    "[warn] Nom de fichier non conforme",
+    "[err] EcritureDate hors format AAAAMMJJ (10)",
+    "[err] PieceDate hors format AAAAMMJJ (10)",
+    "[err] ValidDate vide (10)",
+    "[warn] Compte 401/411 sans CompAuxNum (5)",
+    "[info] Type prévu des journaux créés",
+    "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
+    "[info] Import Odoo : non atomique et à relancer proprement",
+    "[info] Pas de journal d’à-nouveaux (AN / OUV)",
+    "[warn] Numérotation non chronologique (1)"
+   ]
+  }
+ ],
  "tests/fixtures/dc.txt": [
   {
    "name": "dc.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[err] Débit et Crédit tous deux renseignés (1)",
@@ -594,7 +632,7 @@
  "tests/fixtures/neg.txt": [
   {
    "name": "neg.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[warn] Montant négatif (2)",
@@ -685,7 +723,7 @@
  "tests/fixtures/xyz.txt": [
   {
    "name": "xyz.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[warn] Idevise inconnue ou inhabituelle (1)",
@@ -710,6 +748,7 @@
     "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
     "[info] Import Odoo : non atomique et à relancer proprement",
     "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base",
+    "[info] FEC partiel : l’exercice n’est pas complet",
     "[odoo] 1 numéro de pièce (journal + EcritureNum) en commun entre 123456789FEC20241231.txt et 123456789FEC20251231.txt (1)"
    ]
   },
@@ -723,6 +762,7 @@
     "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
     "[info] Import Odoo : non atomique et à relancer proprement",
     "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base",
+    "[info] FEC partiel : l’exercice n’est pas complet",
     "[odoo] 123456789FEC20251231.txt : journal d’à-nouveaux (AN) alors qu’un exercice antérieur est importé",
     "[odoo] 1 numéro de pièce (journal + EcritureNum) en commun entre 123456789FEC20241231.txt et 123456789FEC20251231.txt (1)"
    ]
@@ -731,7 +771,7 @@
  "neg.txt + exports Odoo xlsx": [
   {
    "name": "neg.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[warn] Montant négatif (2)",
@@ -747,7 +787,7 @@
  "xyz.txt + exports Odoo csv": [
   {
    "name": "xyz.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[warn] Idevise inconnue ou inhabituelle (1)",
@@ -794,7 +834,7 @@
  "tests/fixtures/editeurs/coala/999999990FEC20251231.txt": [
   {
    "name": "999999990FEC20251231.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Comptes de banque ou caisse à créer : Odoo crée aussi un journal par compte (1)",
     "[info] Comptes absents du plan comptable Odoo par défaut (seront créés) (3)",
@@ -834,8 +874,7 @@
     "[info] Type prévu des journaux créés",
     "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
     "[info] Import Odoo : non atomique et à relancer proprement",
-    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base",
-    "[warn] Numérotation non chronologique (103)"
+    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base"
    ]
   }
  ],
@@ -894,6 +933,24 @@
     "[warn] Comptes de banque ou caisse à créer : Odoo crée aussi un journal par compte (2)",
     "[odoo] Comptes de banque à créer avec le même libellé (1)",
     "[info] Comptes absents du plan comptable Odoo par défaut (seront créés) (2)",
+    "[info] Type prévu des journaux créés",
+    "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
+    "[info] Import Odoo : non atomique et à relancer proprement",
+    "[info] Pas de journal d’à-nouveaux (AN / OUV)"
+   ]
+  }
+ ],
+ "tests/fixtures/variantes/cellule_plusieurs_lignes.txt": [
+  {
+   "name": "cellule_plusieurs_lignes.txt",
+   "verdict": "Importable avec le fichier de reprise",
+   "issues": [
+    "[warn] Nom de fichier non conforme",
+    "[warn] Fins de ligne mixtes",
+    "[odoo] Cellule sur plusieurs lignes (1)",
+    "[warn] Champ entièrement entre guillemets (1)",
+    "[info] Comptes absents du plan comptable Odoo par défaut (seront créés) (1)",
+    "[warn] Journaux qui seront créés avec un type différent de leur libellé (1)",
     "[info] Type prévu des journaux créés",
     "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
     "[info] Import Odoo : non atomique et à relancer proprement",
@@ -1001,11 +1058,30 @@
  "tests/fixtures/variantes/dates_mois_differents.txt": [
   {
    "name": "dates_mois_differents.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[warn] ValidDate antérieure à EcritureDate (1)",
     "[warn] Écritures avec plusieurs dates sur des mois différents (1)",
+    "[info] Type prévu des journaux créés",
+    "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
+    "[info] Import Odoo : non atomique et à relancer proprement",
+    "[info] Pas de journal d’à-nouveaux (AN / OUV)"
+   ]
+  }
+ ],
+ "tests/fixtures/variantes/desequilibre_date_piece_seule.txt": [
+  {
+   "name": "desequilibre_date_piece_seule.txt",
+   "verdict": "À corriger avant import",
+   "issues": [
+    "[warn] Nom de fichier non conforme",
+    "[err] EcritureDate vide (2)",
+    "[err] ValidDate vide (2)",
+    "[err] Écritures déséquilibrées (débit ≠ crédit) (1)",
+    "[err] Total débit ≠ total crédit",
+    "[info] Comptes absents du plan comptable Odoo par défaut (seront créés) (1)",
+    "[warn] Journaux qui seront créés avec un type différent de leur libellé (1)",
     "[info] Type prévu des journaux créés",
     "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
     "[info] Import Odoo : non atomique et à relancer proprement",
@@ -1149,7 +1225,7 @@
  "tests/fixtures/variantes/lignes_identiques.txt": [
   {
    "name": "lignes_identiques.txt",
-   "verdict": "FEC déconseillé en l’état",
+   "verdict": "À corriger avant import",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[info] Lignes identiques dans une pièce équilibrée (1)",
@@ -1228,7 +1304,7 @@
  "tests/fixtures/variantes/trois_decimales.txt": [
   {
    "name": "trois_decimales.txt",
-   "verdict": "À corriger avant import",
+   "verdict": "Importable tel quel",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[warn] Montant à plus de 2 décimales (2)",
@@ -1244,7 +1320,7 @@
  "tests/fixtures/variantes/trois_decimales_desequilibre.txt": [
   {
    "name": "trois_decimales_desequilibre.txt",
-   "verdict": "FEC déconseillé en l’état",
+   "verdict": "À corriger avant import",
    "issues": [
     "[warn] Nom de fichier non conforme",
     "[warn] Montant à plus de 2 décimales (3)",
