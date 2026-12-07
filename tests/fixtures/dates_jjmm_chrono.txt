@@ -1,0 +1,11 @@
+JournalCode|JournalLib|EcritureNum|EcritureDate|CompteNum|CompteLib|CompAuxNum|CompAuxLib|PieceRef|PieceDate|EcritureLib|Debit|Credit|EcritureLet|DateLet|ValidDate|Montantdevise|Idevise
+VE|Ventes|VE1|28/01/2025|411000|Clients|||F1|28/01/2025|Facture 1|120,00|0,00|||||
+VE|Ventes|VE1|28/01/2025|706000|Prestations|||F1|28/01/2025|Facture 1|0,00|120,00|||||
+VE|Ventes|VE2|05/02/2025|411000|Clients|||F2|05/02/2025|Facture 2|120,00|0,00|||||
+VE|Ventes|VE2|05/02/2025|706000|Prestations|||F2|05/02/2025|Facture 2|0,00|120,00|||||
+VE|Ventes|VE3|12/03/2025|411000|Clients|||F3|12/03/2025|Facture 3|120,00|0,00|||||
+VE|Ventes|VE3|12/03/2025|706000|Prestations|||F3|12/03/2025|Facture 3|0,00|120,00|||||
+VE|Ventes|VE4|03/03/2025|411000|Clients|||F4|03/03/2025|Facture 4|120,00|0,00|||||
+VE|Ventes|VE4|03/03/2025|706000|Prestations|||F4|03/03/2025|Facture 4|0,00|120,00|||||
+VE|Ventes|VE5|10/04/2025|411000|Clients|||F5|10/04/2025|Facture 5|120,00|0,00|||||
+VE|Ventes|VE5|10/04/2025|706000|Prestations|||F5|10/04/2025|Facture 5|0,00|120,00|||||

@@ -483,6 +483,24 @@
    ]
   }
  ],
+ "tests/fixtures/dates_jjmm_chrono.txt": [
+  {
+   "name": "dates_jjmm_chrono.txt",
+   "verdict": "Importable avec le fichier de reprise",
+   "issues": [
+    "[warn] Nom de fichier non conforme",
+    "[err] EcritureDate hors format AAAAMMJJ (10)",
+    "[err] PieceDate hors format AAAAMMJJ (10)",
+    "[err] ValidDate vide (10)",
+    "[warn] Compte 401/411 sans CompAuxNum (5)",
+    "[info] Type prévu des journaux créés",
+    "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
+    "[info] Import Odoo : non atomique et à relancer proprement",
+    "[info] Pas de journal d’à-nouveaux (AN / OUV)",
+    "[warn] Numérotation non chronologique (1)"
+   ]
+  }
+ ],
  "tests/fixtures/dc.txt": [
   {
    "name": "dc.txt",
@@ -856,8 +874,7 @@
     "[info] Type prévu des journaux créés",
     "[info] Contrôle sur le plan comptable Odoo 20 par défaut",
     "[info] Import Odoo : non atomique et à relancer proprement",
-    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base",
-    "[warn] Numérotation non chronologique (103)"
+    "[warn] Journal d’à-nouveaux présent : à retirer si un exercice antérieur est importé dans la même base"
    ]
   }
  ],
