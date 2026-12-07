@@ -2,6 +2,13 @@
 
 Le numéro de la version utilisée s'affiche en bas de la page. Chaque version a sa [Release](https://github.com/haurujenkins/fec-checker/releases) avec le `index.html` à télécharger.
 
+### v1.4 « Dev note »
+
+Quatrième version publiée (07/12/2026). Onglet « Cas d’usage » : chaque point corrigé (tout seul ou dans la page) a un repli « Dev note », destiné aux équipes qui développent l’import FEC d’Odoo :
+
+- Dans Odoo : le message affiché par Odoo dans ce cas (texte français, texte anglais d’origine, et qui le lève), ou « Aucun message » quand l’import passe sans rien dire en faussant les données.
+- Dans le code : comment la page repère le problème et ce qu’elle transforme (règle de détection, transformation, cas limites).
+
 ### v1.3 « Importable avant tout »
 
 Troisième version publiée (07/12/2026). La page se concentre sur ce qui empêche vraiment l'import dans Odoo, et permet de le corriger sans redemander un export au client :
