@@ -733,9 +733,6 @@ if(/^https?:$/.test(location.protocol)&&!/[?&]sobre\b/.test(location.search)){do
 <p><b>À quoi ça sert.</b> Sinon Odoo refuse le paquet, ou range les écritures dans son propre journal : un inventaire « INV » finirait dans les factures clients « INV ».</p></div></details>
 
 <h3 class="ugrp">Ne bloque pas, mais fausserait les chiffres</h3>
-<details class="uitem"><summary><b>Un compte par client ou par fournisseur</b><span>Le FEC a un compte 411DUPONT, 411MARTIN… au lieu d’un compte clients unique.</span></summary><div class="ubody">
-<p><b>Ce que fait la page.</b> Elle range tous les clients sur un seul compte clients (411100) et tous les fournisseurs sur un seul compte fournisseurs (401100). Chaque client garde son code et devient une fiche client dans Odoo. Option active par défaut, que l’on peut décocher ou régler sur d’autres comptes.</p>
-<p><b>À quoi ça sert.</b> Sinon Odoo crée des centaines de comptes et aucune fiche client : pas de relances, pas de suivi des impayés par client.</p></div></details>
 <details class="uitem"><summary><b>Numéros de compte trop courts ou trop longs</b><span>« 5120 » ou « 51200000 » au lieu de « 512000 ».</span></summary><div class="ubody">
 <p><b>Ce que fait la page.</b> Elle complète les numéros courts à 6 chiffres et retire les zéros en trop à la fin des numéros longs, comme le fait Odoo.</p>
 <p><b>À quoi ça sert.</b> Le plan comptable reste cohérent : pas de comptes « 5120 » et « 512000 » côte à côte.</p></div></details>
@@ -753,11 +750,14 @@ if(/^https?:$/.test(location.protocol)&&!/[?&]sobre\b/.test(location.search)){do
 <details class="uitem"><summary><b>Importer plusieurs années à la suite</b><span>Plusieurs FEC dans la même base Odoo, ou plusieurs années dans un seul FEC.</span></summary><div class="ubody">
 <p><b>Ce que fait la page.</b> Elle ajoute l’année devant chaque numéro de pièce (« VT 12 » devient « VT 2025-12 ») et retire les à-nouveaux des années suivantes, seulement s’ils sont équilibrés. Plusieurs FEC déposés ensemble peuvent sortir en un seul fichier de reprise.</p>
 <p><b>À quoi ça sert.</b> Sinon Odoo mélange les pièces de deux années qui ont le même numéro, et compte deux fois les soldes de début d’année.</p></div></details>
+<details class="uitem"><summary><b>Un compte par client ou par fournisseur</b><span>Le FEC a un compte 411DUPONT, 411MARTIN… au lieu d’un compte clients unique.</span></summary><div class="ubody">
+<p><b>Ce que fait la page.</b> Elle range tous les clients sur un seul compte clients (411100) et tous les fournisseurs sur un seul compte fournisseurs (401100). Chaque client garde son code et devient une fiche client dans Odoo. Option active par défaut, que l’on peut décocher ou régler sur d’autres comptes.</p>
+<p><b>À quoi ça sert.</b> Sinon Odoo crée des centaines de comptes et aucune fiche client : pas de relances, pas de suivi des impayés par client.</p></div></details>
 <details class="uitem"><summary><b>TVA sur encaissements</b><span>L’entreprise déclare la TVA quand elle est payée, pas quand elle facture.</span></summary><div class="ubody">
 <p><b>Ce que fait la page.</b> Elle retire les factures pas encore payées en fin d’année et prépare la liste des factures à recréer dans Odoo avec leur numéro d’origine (factures_a_recreer.xlsx).</p>
 <p><b>À quoi ça sert.</b> Odoo doit connaître ces factures pour déclarer leur TVA au moment du paiement.</p></div></details>
 
-<div class="uguard"><b>Ce que la page ne touche jamais.</b> Les montants, le sens (débit ou crédit), les dates et les devises ne changent pas, sauf si vous les corrigez vous-même (liste 2). Aucune ligne n’est retirée, sauf par les deux options ci-dessus. Chaque changement de code est listé dans la table de correspondance, avec l’ancienne et la nouvelle valeur. Avant le téléchargement, la page recompte les lignes et les totaux au centime : au moindre écart, le téléchargement est bloqué.</div>
+<div class="uguard"><b>Ce que la page ne touche jamais.</b> Les montants, le sens (débit ou crédit), les dates et les devises ne changent pas, sauf si vous les corrigez vous-même (liste 2). Aucune ligne n’est retirée, sauf par les options « plusieurs années » et « TVA sur encaissements ». Chaque changement de code est listé dans la table de correspondance, avec l’ancienne et la nouvelle valeur. Avant le téléchargement, la page recompte les lignes et les totaux au centime : au moindre écart, le téléchargement est bloqué.</div>
 </div>
 
 <div class="mstep ulst" id="uses2">
